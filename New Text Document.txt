@@ -1,0 +1,8 @@
+{
+    "name": "Kumar Gaurav",
+    "email": "kumareffect@gmail.com",
+    "password": "Kumar@123",
+    "date_of_birth": "1996-12-25",
+    "mobile_no": "+91 9821904395",
+    "profile_photo": "Pictures/Saved%20Pictures/angle-voilet.jpg"
+}
