@@ -6,6 +6,7 @@ import FacultyLogin from "./FacultyLogin";
 import StudentLogin from "./StudentLogin";
 import { Provider } from "react-redux";
 import store from "./redux/store";
+import Profile from "./Profile";
 
 const App = () => {
   const navigate = useNavigate();
@@ -37,6 +38,7 @@ const App = () => {
           <Route path="/admin-login" element={<AdminLogin />}></Route>
           <Route path="/faculty-login" element={<FacultyLogin />}></Route>
           <Route path="/student-login" element={<StudentLogin />}></Route>
+          <Route path="/profile" element={<Profile />}></Route>
         </Routes>
       </Provider>
       <br />

@@ -1,6 +1,6 @@
 import { superAdminBootstrap } from "../services/superAdmin.service.js";
 
-export const registerFirstSuperAdmin = async (req, res) => {
+export const registerSuperAdmin = async (req, res) => {
   try {
     const admin = await superAdminBootstrap(req.body);
 

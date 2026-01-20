@@ -1,27 +1,31 @@
 import { useState } from "react";
+import { useDispatch } from "react-redux";
+import { loginUser } from "./redux/slices/superAdminSlice";
+import { useNavigate } from "react-router-dom";
 
 const AdminLogin = () => {
+  const dispatch = useDispatch();
+
+  const navigate = useNavigate();
+
   const [data, setData] = useState({
     email: "",
     password: "",
   });
-  const validate = (event) => {
+  const validate = async (event) => {
     event.preventDefault();
-    console.log(JSON.stringify(data));
-    api();
-  };
+    const result = await dispatch(
+      loginUser({ email: data.email, password: data.password }),
+    );
 
-  const api = async () => {
-    const res = await fetch("http://localhost:2000/api/login", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify(data),
-    });
+    console.log(data.email);
 
-    const resp = await res.json();
-    console.log(resp.token);
+    const token = result.payload?.token;
+
+    if (token) {
+      localStorage.setItem("token", token);
+      navigate("/profile");
+    }
   };
 
   const onChange = (event) => {
