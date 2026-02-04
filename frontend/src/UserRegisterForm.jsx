@@ -1,30 +1,16 @@
 import { useState } from "react";
 import { useDispatch } from "react-redux";
-import { addUser } from "./redux/slices/superAdminSlice";
+import { addUser } from "./redux/slices/userSlice";
 
-const CreateSuperAdmin = () => {
+const UserRegisterForm = () => {
   const [data, setData] = useState({
     name: "",
     email: "",
     password: "",
-    date_of_birth: "",
-    mobile_no: "",
-    profile_photo: "",
+    role: "",
   });
 
   const dispatch = useDispatch();
-
-  /*   const api = async () => {
-    const res = await fetch("http://localhost:2000/api/super-admin-register", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify(data),
-    });
-    const resp = await res.json();
-    console.log(resp);
-  }; */
 
   const validate = (event) => {
     event.preventDefault();
@@ -40,10 +26,10 @@ const CreateSuperAdmin = () => {
 
   return (
     <>
-      <h1>Super Admin Form</h1>
+      <h1>User Form</h1>
       <form onSubmit={validate}>
         <fieldset style={{ textAlign: "center" }}>
-          <legend>Super Admin Form</legend>
+          <legend>User Form</legend>
           <label htmlFor="name">name:</label>
           <input
             type="text"
@@ -74,35 +60,14 @@ const CreateSuperAdmin = () => {
             onChange={onChange}
           />
           <br />
-          <label htmlFor="date_of_birth">Date of Birth: </label>
-          <input
-            type="date"
-            id="date_of_birth"
-            placeholder="Password"
-            name="date_of_birth"
-            value={data.date_of_birth}
-            onChange={onChange}
-          />
-          <br />
-          <label htmlFor="mobile_no">mobile_no No: </label>
-          <input
-            type="tel"
-            maxLength={15}
-            id="mobile_no"
-            name="mobile_no"
-            value={data.mobile_no}
-            onChange={onChange}
-          />
-          <br />
-          <label htmlFor="profile">Profile Pic: </label>
-          <input
-            type="file"
-            id="profile"
-            name="profile_photo"
-            value={data.profile_photo}
-            onChange={onChange}
-          />
-          <br />
+          <select name="role" onChange={onChange}>
+            <option value="">Select Role</option>
+            <option value="admin">Admin</option>
+            <option value="user">User</option>
+            <option value="hod">HOD</option>
+            <option value="faculty">Faculty</option>
+            <option value="student">Student</option>
+          </select>
           <input style={{ cursor: "pointer" }} type="submit" value="Submit" />
         </fieldset>
       </form>
@@ -110,4 +75,4 @@ const CreateSuperAdmin = () => {
   );
 };
 
-export default CreateSuperAdmin;
+export default UserRegisterForm;

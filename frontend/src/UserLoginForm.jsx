@@ -1,12 +1,26 @@
 import { useState } from "react";
 import { useDispatch } from "react-redux";
-import { loginUser } from "./redux/slices/superAdminSlice";
+import { loginUser } from "./redux/slices/userSlice";
 import { useNavigate } from "react-router-dom";
 
-const AdminLogin = () => {
+const UserLoginForm = () => {
   const dispatch = useDispatch();
 
   const navigate = useNavigate();
+
+  /*   const api = async () => {
+    const res = await fetch("http://localhost:2000/api/login", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(data),
+    });
+
+    const resp = await res.json();
+    console.log(resp.token);
+  };
+ */
 
   const [data, setData] = useState({
     email: "",
@@ -18,13 +32,11 @@ const AdminLogin = () => {
       loginUser({ email: data.email, password: data.password }),
     );
 
-    console.log(data.email);
-
     const token = result.payload?.token;
 
     if (token) {
       localStorage.setItem("token", token);
-      navigate("/profile");
+      navigate("/user-profile");
     }
   };
 
@@ -61,4 +73,4 @@ const AdminLogin = () => {
   );
 };
 
-export default AdminLogin;
+export default UserLoginForm;

@@ -1,63 +1,47 @@
-import { Routes, Route } from "react-router-dom";
-import CreateSuperAdmin from "./CreateSuperAdmin";
-import { useNavigate } from "react-router-dom";
-import AdminLogin from "./AdminLogin";
-import FacultyLogin from "./FacultyLogin";
-import StudentLogin from "./StudentLogin";
-import { Provider } from "react-redux";
-import store from "./redux/store";
-import Profile from "./Profile";
+import { useDispatch } from "react-redux";
+import { Route, Routes } from "react-router-dom";
+import LoginButton from "./LoginButton";
+import { setToken } from "./redux/slices/userSlice";
+import StudentForm from "./StudentForm";
+import AdminTable from "./tables/AdminTable";
+import FacultyTable from "./tables/FacultyTable";
+import StudentTable from "./tables/StudentTable";
+import UserLoginForm from "./UserLoginForm";
+import UserProfile from "./UserProfile";
+import UserRegisterForm from "./UserRegisterForm";
+import AdminForm from "./AdminForm";
+import FacultyForm from "./FacultyForm";
+
+import { useEffect } from "react";
+
+import "./App.css";
 
 const App = () => {
-  const navigate = useNavigate();
+  const dispatch = useDispatch();
 
-  const studentLogin = () => {
-    navigate("/student-login");
-  };
+  useEffect(() => {
+    const token = localStorage.getItem("token");
 
-  const facultyLogin = () => {
-    navigate("/faculty-login");
-  };
-
-  const adminLogin = () => {
-    navigate("/admin-login");
-  };
-
-  const superAdmin = () => {
-    navigate("/create-super-admin");
-  };
+    if (token) {
+      dispatch(setToken(token));
+    }
+  }, [dispatch]);
 
   return (
     <>
-      <Provider store={store}>
-        <Routes>
-          <Route
-            path="/create-super-admin"
-            element={<CreateSuperAdmin />}
-          ></Route>
-          <Route path="/admin-login" element={<AdminLogin />}></Route>
-          <Route path="/faculty-login" element={<FacultyLogin />}></Route>
-          <Route path="/student-login" element={<StudentLogin />}></Route>
-          <Route path="/profile" element={<Profile />}></Route>
-        </Routes>
-      </Provider>
+      <Routes>
+        <Route path="/" element={<LoginButton />}></Route>
+        <Route path="/user-login" element={<UserLoginForm />}></Route>
+        <Route path="/register-user" element={<UserRegisterForm />}></Route>
+        <Route path="/user-profile" element={<UserProfile />}></Route>
+        <Route path="/student-form/:userId" element={<StudentForm />}></Route>
+        <Route path="/student-table" element={<StudentTable />}></Route>
+        <Route path="/admin-table" element={<AdminTable />}></Route>
+        <Route path="/faculty-table" element={<FacultyTable />}></Route>
+        <Route path="/admin-form/:userId" element={<AdminForm />}></Route>
+        <Route path="/faculty-form/:userId" element={<FacultyForm />}></Route>
+      </Routes>
       <br />
-      <input type="button" value="Student" onClick={studentLogin} />
-      <input type="button" value="Faculty" onClick={facultyLogin} />
-      <input type="button" value="Admin" onClick={adminLogin} /> <br />
-      <input
-        style={{
-          backgroundImage: "linear-gradient(to bottom left, red, blue)",
-          color: "white",
-          padding: "9px 15px",
-          marginTop: "20px",
-          cursor: "pointer",
-          borderRadius: "0 25px 0 25px",
-        }}
-        type="button"
-        value="Regsiter Super Admin"
-        onClick={superAdmin}
-      />
     </>
   );
 };

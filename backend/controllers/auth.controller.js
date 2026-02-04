@@ -1,18 +1,18 @@
-import { superAdminLogin } from "../services/auth.service.js";
+import { userLogin } from "../services/auth.service.js";
 import jwt from "jsonwebtoken";
 import dotenv from "dotenv";
 dotenv.config();
 
 const SECRETS = process.env.SECRETS;
 export const adminLogin = async (req, res) => {
-  const admin = await superAdminLogin(req.body);
+  const user = await userLogin(req.body);
 
-  if (!admin) {
+  if (!user) {
     return res.status(400).json({ message: "Invalid Credential" });
   }
 
-  const token = jwt.sign({ id: admin.id, role: "admin" }, SECRETS, {
-    expiresIn: "1h",
+  const token = jwt.sign({ id: user.id, role: user.role }, SECRETS, {
+    expiresIn: "6d",
   });
 
   res.json({

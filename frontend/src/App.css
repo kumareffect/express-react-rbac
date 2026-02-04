@@ -1,0 +1,9 @@
+.button {
+  background-image: linear-gradient(to bottom left, red, blue);
+  color: white;
+  padding: 9px 15px;
+  margin-top: 20px;
+  cursor: pointer;
+  border-radius: 0 25px 0 25px;
+  margin-left: 20px;
+}
