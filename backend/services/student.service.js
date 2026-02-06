@@ -1,6 +1,6 @@
 import database from "../config/database.js";
 
-const studentProfile = async ({
+export const studentProfile = async ({
   address,
   fatherName,
   motherName,
@@ -12,5 +12,3 @@ const studentProfile = async ({
     [address, fatherName, motherName, academics, userId],
   );
 };
-
-export default studentProfile;

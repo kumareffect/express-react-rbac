@@ -60,7 +60,13 @@ const StudentTable = () => {
                       <td>{user.mother_name}</td>
                       <td>{user.academics}</td>
                       <td>
-                        <button>Edit</button>
+                        <button
+                          onClick={() =>
+                            navigate(`/edit-user-student/${user.id}`)
+                          }
+                        >
+                          Edit
+                        </button>
                         <button>Delete</button>
                       </td>
                     </tr>

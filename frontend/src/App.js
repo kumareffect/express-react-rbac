@@ -11,6 +11,7 @@ import UserProfile from "./UserProfile";
 import UserRegisterForm from "./UserRegisterForm";
 import AdminForm from "./AdminForm";
 import FacultyForm from "./FacultyForm";
+import UserStudentForm from "./UserStudentForm";
 
 import { useEffect } from "react";
 
@@ -40,6 +41,10 @@ const App = () => {
         <Route path="/faculty-table" element={<FacultyTable />}></Route>
         <Route path="/admin-form/:userId" element={<AdminForm />}></Route>
         <Route path="/faculty-form/:userId" element={<FacultyForm />}></Route>
+        <Route
+          path="/edit-user-student/:userId"
+          element={<UserStudentForm />}
+        ></Route>
       </Routes>
       <br />
     </>

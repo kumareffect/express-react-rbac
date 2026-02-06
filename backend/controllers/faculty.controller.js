@@ -1,4 +1,4 @@
-import facultyProfile from "../services/faculty.service.js";
+import { facultyProfile } from "../services/faculty.service.js";
 
 const insertFacultyProfile = async (req, res) => {
   await facultyProfile(req.body);
